@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Common UI Elements */
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 20px;
+  --border-radius-pill: 9999px;
+  
+  /* Accents */
+  --accent-neon-green: #39ff14;
+  --accent-neon-cyan: #00f3ff;
+  --accent-neon-orange: #ff5e00;
+  --accent-blue: #0ea5e9; 
+  --accent-red: #ef4444;
+  --accent-gradient: linear-gradient(135deg, var(--accent-neon-cyan), var(--accent-blue));
+}
+
+/* Dark Theme Variables */
+.dark-theme {
+  --bg-primary: #050505;
+  --bg-secondary: #111111;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --icon-filter: brightness(0) invert(1);
+  --shadow-glow: 0 0 20px rgba(0, 243, 255, 0.4);
+  --navbar-bg: rgba(5, 5, 5, 0.85);
+}
+
+/* Light Theme Variables */
+.light-theme {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --icon-filter: none;
+  --shadow-glow: 0 4px 12px rgba(0, 243, 255, 0.2);
+  --navbar-bg: rgba(255, 255, 255, 0.9);
+}
+
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.glass-panel {
+  background: rgba(17, 17, 17, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+}

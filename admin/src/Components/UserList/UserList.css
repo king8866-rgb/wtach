@@ -1,0 +1,140 @@
+.userproduct {
+  display: flex;
+  flex-direction: column;
+  width: 95%;
+  max-width: 1200px;
+  min-height: 600px;
+  padding: 30px;
+  margin: 20px auto;
+  border-radius: var(--border-radius-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-glow);
+  color: var(--text-primary);
+}
+
+.userproduct h1 {
+  margin-bottom: 30px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.userproduct-format-main {
+  display: grid;
+  grid-template-columns: 2fr 3fr 2fr 1.5fr;
+  gap: 15px;
+  width: 100%;
+  padding: 20px 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.userproduct-format {
+  align-items: center;
+  font-weight: 500;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 10px;
+  border-radius: var(--border-radius-md);
+  transition: all 0.3s ease;
+  padding: 15px 10px;
+}
+
+.userproduct-format:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.userproduct-product-icon{
+    height: 80px;
+}
+.userproduct-remove-icon{
+  cursor: pointer;
+  margin: auto;
+}
+
+.userlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.userlist-save-btn {
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: var(--border-radius-pill);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.userlist-edit-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent-blue);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.userlist-edit-btn:hover {
+  transform: scale(1.2);
+}
+
+.userlist-edit-input {
+  background: var(--bg-primary);
+  border: 1px solid var(--accent-blue);
+  color: var(--text-primary);
+  padding: 5px 10px;
+  border-radius: var(--border-radius-sm);
+  outline: none;
+  width: 90%;
+}
+
+.userproduct-allproducts{
+  width: 100%;
+    overflow-y: auto;
+}
+
+.listproduct-remove-icon {
+  width: 15px;
+  cursor: pointer;
+  filter: var(--icon-filter);
+  transition: transform 0.2s ease;
+}
+
+.listproduct-remove-icon:hover {
+  filter: none;
+  transform: scale(1.2);
+}
+
+@media(max-width:800px) {
+  .userproduct {
+    padding: 15px;
+    width: 98%;
+  }
+  .userproduct-format-main {
+    font-size: 10px;
+    padding: 10px 5px;
+  }
+  .userproduct-product-icon{
+      border-radius: 4px;
+      outline: none;
+      font-size: 14px;
+      width: 80%;
+  }
+  .userproduct-allproducts{
+    width: 100%;
+      overflow-y: auto;
+  }
+  .userlist-actions {
+    justify-content: center;
+  }
+}

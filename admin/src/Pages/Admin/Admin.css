@@ -1,0 +1,11 @@
+.admin {
+    display: flex;
+    gap: 0;
+    background: var(--bg-primary);
+    min-height: calc(100vh - 80px);
+}
+@media(max-width:800px){
+    .admin{
+        flex-direction: column;
+    }
+}
