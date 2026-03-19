@@ -1,6 +1,6 @@
 // nodemon restart trigger
-const port = 4000;
 require('dotenv').config();
+const port = process.env.PORT || 4000;
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
@@ -24,7 +24,7 @@ process.on('uncaughtException', (err, origin) => {
 });
 
 // Database Connection With MongoDB
-mongoose.connect("mongodb://localhost:27017/abdullah")
+mongoose.connect(process.env.MONGO_URI)
 
 // function generatePasswordResetToken() {
 //   // Generate a random token using Node.js crypto module
@@ -279,7 +279,7 @@ const fetchuser = async (req, res, next) => {
         return res.status(401).send({ errors: "Please authenticate using a valid token" });
     }
     try {
-        const data = jwt.verify(token, "secret_ecom");
+        const data = jwt.verify(token, process.env.JWT_SECRET);
         req.user = data.user;
         next();
     } catch (error) {
@@ -491,7 +491,7 @@ app.post('/login', async (req, res) => {
             let names = user.name;
             console.log(user.id);
             console.log(user.name);
-            const token = jwt.sign(data, 'secret_ecom');
+            const token = jwt.sign(data, process.env.JWT_SECRET);
             res.json({ success, token, names });
         }
         else {
@@ -530,7 +530,7 @@ app.post('/signup', async (req, res) => {
         }
     }
 
-    const token = jwt.sign(data, 'secret_ecom');
+    const token = jwt.sign(data, process.env.JWT_SECRET);
     success = true;
     let names = user.name;
 
