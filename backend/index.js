@@ -1,5 +1,6 @@
 // nodemon restart trigger
 const port = 4000;
+require('dotenv').config();
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
@@ -7,7 +8,7 @@ const jwt = require("jsonwebtoken");
 const multer = require("multer");
 const path = require("path");
 const cors = require("cors");
-const stripe = require("stripe")("sk_test_51OuULfSB65tZzIAMHKmFqYHGJSelbjNshjDfNhKNg14GQaoz98ONcT5L59BFlWUTZbqGIpvKTfL5XhhAUYrJBYax00iyBEpc2D");
+const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 

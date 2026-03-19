@@ -1,0 +1,93 @@
+
+
+app.post('/api/create-checkout-session', async (req, res) => {
+  const { prod, cartItems, address, currency = 'inr' } = req.body;
+
+  const lineItems = [];
+  for (const product of prod) {
+    const quantity = cartItems[product.id] || 0;
+    if (quantity < 1) {
+      continue;
+    }
+
+    const lineItem = {
+      price_data: {
+        currency: currency.toUpperCase(),
+        product_data: {
+          name: product.name,
+        },
+        unit_amount: product.new_price * 100,
+      },
+      quantity: quantity
+    };
+    lineItems.push(lineItem);
+  }
+
+  let customer;
+  if (currency === 'inr') {
+    // For INR transactions, the shipping address can be in India
+    customer = await stripe.customers.create({
+      name: `${address.firstName} ${address.lastName}`,
+      address: {
+        line1: address.street,
+        city: address.city,
+        state: address.state,
+        postal_code: address.postalCode,
+        country: 'IN',
+      },
+    });
+  } else {
+    // For non-INR transactions originating from India, the shipping address must be outside India
+    if (address.country === 'IN') {
+      return res.status(400).json({ error: 'For non-INR transactions originating from India, the shipping address must be outside India.' });
+    }
+
+    customer = await stripe.customers.create({
+      name: `${address.firstName} ${address.lastName}`,
+      address: {
+        line1: address.street,
+        city: address.city,
+        state: address.state,
+        postal_code: address.postalCode,
+        country: address.country,
+      },
+    });
+  }
+
+  const session = await stripe.checkout.sessions.create({
+    payment_method_types: ['card'],
+    line_items: lineItems,
+    mode: 'payment',
+    success_url: 'http://localhost:3000/success',
+    cancel_url: 'http://localhost:3000/cancel',
+    shipping_address_collection: {
+      allowed_countries: currency === 'inr' ? ['IN'] : ['*'], // Allow any country for non-INR transactions
+    },
+    shipping_options: [
+      {
+        shipping_rate_data: {
+          type: 'fixed_amount',
+          fixed_amount: {
+            amount: 0,
+            currency: currency.toUpperCase(),
+          },
+          display_name: 'Free shipping',
+          delivery_estimate: {
+            minimum: {
+              unit: 'business_day',
+              value: 5,
+            },
+            maximum: {
+              unit: 'business_day',
+              value: 7,
+            },
+          },
+        },
+      },
+    ],
+    customer: customer.id,
+    currency: currency.toUpperCase(),
+  });
+
+  res.json({ id: session.id });
+});
